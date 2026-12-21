@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================================================
+     PALETA PRINCIPAL DO SITE (caos-arcano)
+     Uso: /, /login, /portal, /documentos, /sessoes
+     ========================================================= */
+  --color-arcano-void: #0A0C09;
+  /* Fundo principal quase preto */
+  --color-arcano-obsidian: #000000;
+  /* Inputs, sombras e contraste máximo */
+  --color-arcano-forest: #09251C;
+  /* Fundo de cards e superfícies */
+  --color-arcano-mystic: #463A5D;
+  /* Bordas arcanas, badges e detalhes roxos */
+  --color-arcano-moss: #889063;
+  /* Textos secundários e rótulos */
+  --color-arcano-parchment: #EBD5AB;
+  /* Texto principal (pergaminho) */
+  --color-arcano-cream: #F9E6A8;
+  /* Títulos e destaques claros */
+  --color-arcano-gold: #F2A900;
+  /* Botões primários, ouro (PO) e foco */
+  --color-arcano-bark: #4D2A00;
+  /* Bordas quentes e detalhes de madeira */
+
+  /* =========================================================
+     PALETA DA TAVERNA (Âncora Torta)
+     Uso: /taverna
+     ========================================================= */
+  --color-taverna-abyss: #131B2B;
+  /* Fundo azul-noite da taverna */
+  --color-taverna-slate: #2F4A63;
+  /* Cards do cardápio e painéis */
+  --color-taverna-seafoam: #CFEAE0;
+  /* Detalhes suaves, categorias e tags */
+  --color-taverna-linen: #EFE3CA;
+  /* Texto principal do cardápio */
+  --color-taverna-sand: #D2C4B4;
+  /* Descrições e textos secundários */
+  --color-taverna-lantern: #E37434;
+  /* Botão Comprar, preços em destaque e alertas */
+}
+
+@layer base {
+
+  html,
+  body {
+    background-color: var(--color-arcano-void);
+    color: var(--color-arcano-parchment);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Evita zoom automático no iOS quando focar em inputs no celular */
+  @media (max-width: 768px) {
+
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+/* Scrollbar discreta para combinar com o tema escuro */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-arcano-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-arcano-mystic);
+  border-radius: 9999px;
+}
