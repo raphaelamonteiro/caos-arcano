@@ -1,58 +1,84 @@
 @import "tailwindcss";
 
+/* =========================================================
+   TEMA GLOBAL — CAOS ARCANO
+   DARK FANTASY / PURPLE & BLACK
+   ========================================================= */
+
 @theme {
-  /* =========================================================
-     PALETA PRINCIPAL DO SITE (caos-arcano)
-     Uso: /, /login, /portal, /documentos, /sessoes
-     ========================================================= */
-  --color-arcano-void: #0A0C09;
-  /* Fundo principal quase preto */
-  --color-arcano-obsidian: #000000;
-  /* Inputs, sombras e contraste máximo */
-  --color-arcano-forest: #09251C;
-  /* Fundo de cards e superfícies */
-  --color-arcano-mystic: #463A5D;
-  /* Bordas arcanas, badges e detalhes roxos */
-  --color-arcano-moss: #889063;
-  /* Textos secundários e rótulos */
-  --color-arcano-parchment: #EBD5AB;
-  /* Texto principal (pergaminho) */
-  --color-arcano-cream: #F9E6A8;
-  /* Títulos e destaques claros */
-  --color-arcano-gold: #F2A900;
-  /* Botões primários, ouro (PO) e foco */
-  --color-arcano-bark: #4D2A00;
-  /* Bordas quentes e detalhes de madeira */
+  /* Tipografia */
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-cormorant);
 
   /* =========================================================
-     PALETA DA TAVERNA (Âncora Torta)
-     Uso: /taverna
+     PALETA PRINCIPAL — CAOS ARCANO
      ========================================================= */
-  --color-taverna-abyss: #131B2B;
-  /* Fundo azul-noite da taverna */
-  --color-taverna-slate: #2F4A63;
-  /* Cards do cardápio e painéis */
-  --color-taverna-seafoam: #CFEAE0;
-  /* Detalhes suaves, categorias e tags */
-  --color-taverna-linen: #EFE3CA;
-  /* Texto principal do cardápio */
-  --color-taverna-sand: #D2C4B4;
-  /* Descrições e textos secundários */
-  --color-taverna-lantern: #E37434;
-  /* Botão Comprar, preços em destaque e alertas */
+
+  --color-arcano-void: #08050D;
+  --color-arcano-obsidian: #030205;
+  --color-arcano-forest: #140D26;
+  --color-arcano-mystic: #330072;
+  --color-arcano-purple: #6D28D9;
+  --color-arcano-violet: #9333EA;
+  --color-arcano-lavender: #C4A7FF;
+
+  --color-arcano-moss: #77708A;
+  --color-arcano-parchment: #E4DDF0;
+  --color-arcano-cream: #F3EDFF;
+  --color-arcano-gold: #A78BFA;
+  --color-arcano-bark: #241333;
+
+  /* Superfícies */
+  --color-arcano-panel: #100B18;
+  --color-arcano-card: #171020;
+  --color-arcano-border: #38234F;
+  --color-arcano-muted: #9485A8;
+
+  /* =========================================================
+     PALETA DA TAVERNA — ÂNCORA TORTA
+     ========================================================= */
+
+  --color-taverna-abyss: #100B1A;
+  --color-taverna-slate: #292039;
+  --color-taverna-seafoam: #C4A7FF;
+  --color-taverna-linen: #E4DDF0;
+  --color-taverna-sand: #B8AFC5;
+  --color-taverna-lantern: #A855F7;
 }
 
+/* =========================================================
+   CONFIGURAÇÕES GLOBAIS
+   ========================================================= */
+
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
 
   html,
   body {
+    min-height: 100%;
     background-color: var(--color-arcano-void);
     color: var(--color-arcano-parchment);
+    font-family: var(--font-cormorant), serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Evita zoom automático no iOS quando focar em inputs no celular */
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-cormorant), serif;
+  }
+
+  ::selection {
+    background-color: var(--color-arcano-purple);
+    color: #FFFFFF;
+  }
+
+  /* Evita zoom automático no iOS */
   @media (max-width: 768px) {
 
     input,
@@ -63,17 +89,83 @@
   }
 }
 
-/* Scrollbar discreta para combinar com o tema escuro */
+/* =========================================================
+   SCROLLBAR PERSONALIZADA
+   ========================================================= */
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-arcano-void);
+  background: var(--color-arcano-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-arcano-mystic);
   border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-arcano-violet);
+}
+
+/* =========================================================
+   ANIMAÇÕES SOMBRIAS & ATMOSFÉRICAS
+   ========================================================= */
+
+@keyframes arcanoGlowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes arcanoSealEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes arcanoSpectralFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 26px 4px rgba(147, 51, 234, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(167, 139, 250, 0);
+  }
+}
+
+.animate-arcano-glow {
+  animation: arcanoGlowPulse 9s ease-in-out infinite;
+}
+
+.animate-arcano-seal {
+  animation: arcanoSealEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-arcano-feedback {
+  animation: arcanoSpectralFlash 1.1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arcano-glow,
+  .animate-arcano-seal,
+  .animate-arcano-feedback {
+    animation: none !important;
+  }
 }
