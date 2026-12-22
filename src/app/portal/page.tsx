@@ -20,6 +20,7 @@ import AvatarCropModal from "@/components/AvatarCropModal";
 import PartyPublicPanel from "@/components/PartyPublicPanel";
 import DmCharactersPanel from "@/components/dm/DmCharactersPanel";
 import DmHandoutsPanel from "@/components/dm/DmHandoutsPanel";
+import DmNpcsPanel from "@/components/dm/DmNpcsPanel";
 import DmSessionsPanel from "@/components/dm/DmSessionsPanel";
 import { supabase } from "@/lib/supabase";
 import { calcModifier, formatModifier, splitCurrency } from "@/lib/dnd";
@@ -36,7 +37,7 @@ import {
 } from "@/lib/types";
 
 type PlayerTab = "ficha" | "grupo";
-type DmTab = "characters" | "grupo" | "handouts" | "sessions";
+type DmTab = "characters" | "grupo" | "npcs" | "handouts" | "sessions";
 type StatsEditMode = "standard" | "free";
 type EditableStats = Record<EffectStat, number | null>;
 
@@ -1621,6 +1622,7 @@ function DmPortalView({
     const tabs: Array<{ id: DmTab; label: string }> = [
         { id: "characters", label: "Personagens" },
         { id: "grupo", label: "Grupo" },
+        { id: "npcs", label: "NPCs" },
         { id: "handouts", label: "Handouts" },
         { id: "sessions", label: "Sessões" },
     ];
@@ -1646,7 +1648,7 @@ function DmPortalView({
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                     {tabs.map((tab) => {
                         const isActive = activeTab === tab.id;
                         return (
@@ -1669,6 +1671,7 @@ function DmPortalView({
 
             {activeTab === "characters" && <DmCharactersPanel />}
             {activeTab === "grupo" && <PartyPublicPanel />}
+            {activeTab === "npcs" && <DmNpcsPanel />}
             {activeTab === "handouts" && <DmHandoutsPanel />}
             {activeTab === "sessions" && <DmSessionsPanel />}
         </div>

@@ -101,6 +101,18 @@ export interface TavernMenuItem {
     effect?: ItemEffect | null;
 }
 
+export interface NpcRecord {
+    id: string;
+    name: string;
+    role_title?: string | null;
+    traits?: string | null;
+    description?: string | null;
+    avatar_url?: string | null;
+    is_visible: boolean;
+    dm_notes?: string | null;
+    created_at?: string | null;
+}
+
 export const DND_ATTRIBUTES: Array<{
     key: keyof Pick<CharacterRecord, "str" | "dex" | "con" | "int" | "wis" | "cha">;
     effectStat: EffectStat;

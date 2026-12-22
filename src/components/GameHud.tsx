@@ -16,7 +16,7 @@ import { useAuthContext } from "@/components/AuthGuard";
 import { splitCurrency } from "@/lib/dnd";
 
 interface GameHudProps {
-    activePortalTab?: "ficha" | "grupo" | "characters" | "handouts" | "sessions";
+    activePortalTab?: "ficha" | "grupo" | "characters" | "npcs" | "handouts" | "sessions";
     onSelectPortalTab?: (tab: "ficha" | "grupo") => void;
     activeTavernTab?: "taverna" | "mercador" | "todos";
     onSelectTavernTab?: (tab: "taverna" | "mercador") => void;
