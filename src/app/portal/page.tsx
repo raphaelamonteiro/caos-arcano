@@ -1232,6 +1232,12 @@ function PlayerPortalView({
                                         >
                                             Taverna
                                         </Link>
+                                        <Link
+                                            href="/documentos"
+                                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-arcano-mystic/60 bg-arcano-obsidian px-4 py-2 text-xs sm:text-sm font-semibold text-arcano-lavender hover:border-arcano-gold/60"
+                                        >
+                                            Documentos
+                                        </Link>
                                     </div>
                                 </div>
 

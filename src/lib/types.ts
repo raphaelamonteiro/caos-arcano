@@ -75,8 +75,11 @@ export interface HandoutRecord {
     description?: string | null;
     file_url: string;
     is_unlocked: boolean;
+    target_character_id?: string | null;
     created_at?: string | null;
 }
+
+export type DocumentRecord = HandoutRecord;
 
 export interface SessionLogRecord {
     id: string;
